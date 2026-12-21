@@ -1,19 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Contact — Prajwal Ram Gowda{% endblock %}
 {% block content %}
-  <section class="shell page-section contact-layout">
+  <section class="wrap page-section contact-layout">
     <div>
       <header class="page-heading">
-        <p class="eyebrow"><span class="rule-mark" aria-hidden="true"></span> Contact</p>
+        <p class="eyebrow">Contact</p>
         <h1>Let’s <em>talk.</em></h1>
         <p>Working on a reporting problem, a research question, or something that sits between the two? Tell me what you’re trying to figure out.</p>
       </header>
       <div class="contact-links">
-        <a class="text-link" href="mailto:prajwalram8@gmail.com">Email me <span class="arrow-up" aria-hidden="true"></span></a>
-        <a class="text-link" href="https://www.linkedin.com/in/prajwal-ram-gowda/">Find me on LinkedIn <span class="arrow-up" aria-hidden="true"></span></a>
+        <div class="contact-card glass" data-refract="1">
+          <p class="contact-line"><a href="mailto:prajwalram8@gmail.com">prajwalram8@gmail.com</a></p>
+          <p class="contact-alt">Or find me on <a href="https://www.linkedin.com/in/prajwal-ram-gowda/">LinkedIn</a>.</p>
+        </div>
       </div>
     </div>
-    <form class="panel form-stack" action="{{ url_for('pages.contact') }}" method="post">
+    <form class="panel glass form-stack" data-refract="1" action="{{ url_for('pages.contact') }}" method="post">
       {% include "partials/flash.html" %}
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% for id, label, limit, type in [('name', 'Name', 150, 'text'), ('email', 'Email', 150, 'email'), ('subject', 'Subject', 300, 'text'), ('message', 'Message', 5000, 'textarea')] %}
@@ -29,7 +31,7 @@
         </div>
       {% endfor %}
       <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button type="submit" class="button button-primary">Send message <span class="arrow-up" aria-hidden="true"></span></button>
+      <button type="submit" class="btn solid glass" data-refract=".6">Send message</button>
     </form>
   </section>
 {% endblock %}

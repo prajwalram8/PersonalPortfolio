@@ -3,9 +3,9 @@
 {% block description %}{{ post.summary or 'Writing by Prajwal Ram Gowda.' }}{% endblock %}
 {% block content %}
   <div class="reading-progress" data-reading-progress aria-hidden="true" hidden></div>
-  <article class="shell article-page" data-reading-article>
+  <article class="wrap page-section article-page" data-reading-article>
     <header class="article-heading">
-      <a class="text-link article-back" href="{{ url_for('writing.blog') }}"><span aria-hidden="true">←</span> All writing</a>
+      <a class="text-link article-back" href="{{ url_for('writing.blog') }}">← All writing</a>
       <div class="post-meta">
         {% if post.category and post.category.label %}<span>{{ post.category.label }}</span>{% endif %}
         <time datetime="{{ post.published_at.date().isoformat() }}">{{ post.published_at.strftime('%d %B %Y') }}</time>

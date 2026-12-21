@@ -181,9 +181,12 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.client.post("/admin/resume", data=resume_form()).status_code, 303)
 
         home = self.client.get("/").data
+        resume_card = re.search(rb'<aside[^>]*id="resume".*?</aside>', home, re.S).group(0)
+        work_section = re.search(rb'<section[^>]*id="work".*?</section>', home, re.S).group(0)
         self.assertIn(b"New portfolio headline", home)
-        self.assertIn(b"A new case study", home)
-        self.assertNotIn(b"Another Company", home)
+        self.assertIn(b"Another Company", resume_card)
+        self.assertIn(b"A new case study", work_section)
+        self.assertNotIn(b"Another Company", work_section)
         resume = self.client.get("/resume").data
         self.assertIn(b'id="business-intelligence"', resume)
         self.assertIn(b'id="another-company"', resume)
@@ -270,6 +273,43 @@ class PortfolioTests(unittest.TestCase):
                   "subject": "Hello", "message": "Submitted through HTTPS."},
         )
         self.assertEqual(response.status_code, 303)
+
+    def test_liquid_glass_homepage_and_assets(self):
+        home = self.client.get("/")
+        self.assertEqual(home.status_code, 200)
+        for snippet in (
+            b'data-refract="1"',
+            b'id="resume"',
+            b'id="work"',
+            b'id="writing"',
+            b'id="contact"',
+            b"Start with the decision",
+            b"I turn scattered records into figures people can decide with.",
+        ):
+            self.assertIn(snippet, home.data)
+
+        for asset in (
+            "/static/fonts/newsreader-normal.woff2",
+            "/static/fonts/newsreader-italic.woff2",
+            "/static/fonts/ibm-plex-sans.woff2",
+            "/static/img/favicons/favicon.svg",
+            "/static/css/styles.css",
+            "/static/js/theme.js",
+            "/static/js/portfolio.js",
+        ):
+            response = self.client.get(asset)
+            self.assertEqual(response.status_code, 200, asset)
+            response.close()
+
+        with self.app.app_context():
+            db.session.add(MarkdownFile(
+                name="Published dashboard note", slug="published-dashboard-note",
+                content="Body text.", published_at=utc_now(),
+            ))
+            db.session.commit()
+        updated_home = self.client.get("/").data
+        self.assertIn(b"Published dashboard note", updated_home)
+        self.assertNotIn(b"Start with the decision", updated_home)
 
 
 class BackupTests(unittest.TestCase):

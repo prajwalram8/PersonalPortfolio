@@ -3,47 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block description %}Prajwal Ram Gowda. Business intelligence, analytics, and writing on data and decisions.{% endblock %}">
   <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Prajwal Ram Gowda — Data and decision science{% endblock %}</title>
+  <meta name="description" content="{% block description %}Prajwal Ram Gowda builds analytics for group finance, cargo logistics and real-world healthcare evidence. Based in Dubai.{% endblock %}">
+  <meta property="og:title" content="Prajwal Ram Gowda — Data and decision science">
+  <meta property="og:description" content="Prajwal Ram Gowda builds analytics for group finance, cargo logistics and real-world healthcare evidence. Based in Dubai.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicons/favicon.svg') }}">
+  <link rel="alternate icon" href="{{ url_for('static', filename='img/favicons/favicon.ico') }}">
   <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/portfolio.js') }}" defer></script>
-  <title>{% block title %}Prajwal Ram Gowda — Data &amp; Decision Sciences{% endblock %}</title>
-  <link rel="icon" href="{{ url_for('static', filename='img/favicons/favicon.ico') }}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/newsreader-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/ibm-plex-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/portfolio.js') }}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="{{ url_for('pages.index') }}" aria-label="Prajwal Ram Gowda, home"><span class="wordmark-icon" aria-hidden="true">✳</span> Prajwal<span class="wordmark-dot">.</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
-        {% for endpoint, label in [('pages.about', 'About'), ('pages.resume', 'Résumé'), ('writing.blog', 'Writing')] %}
-          {% set active = request.endpoint == endpoint or (endpoint == 'writing.blog' and request.blueprint == 'writing') %}
-          <a href="{{ url_for(endpoint) }}"{% if active %} aria-current="page"{% endif %}>{{ label }}</a>
-        {% endfor %}
-        <a class="nav-contact" href="{{ url_for('pages.contact') }}"{% if request.endpoint == 'pages.contact' %} aria-current="page"{% endif %}>Get in touch <span class="arrow-up" aria-hidden="true"></span></a>
-      </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
-        <span class="theme-icon" aria-hidden="true"></span>
+<body id="top" class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap glass" data-refract="1" data-blur="7">
+      {% if request.endpoint == 'pages.index' %}
+        <a class="brand" href="#top">Prajwal Ram Gowda</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#resume">Résumé</a>
+          <a href="#work">Work</a>
+          <a href="#writing">Writing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      {% else %}
+        <a class="brand" href="{{ url_for('pages.index') }}">Prajwal Ram Gowda</a>
+        <nav class="nav" aria-label="Main">
+          <a href="{{ url_for('pages.resume') }}"{% if request.endpoint == 'pages.resume' %} aria-current="page"{% endif %}>Résumé</a>
+          <a href="{{ url_for('pages.index', _anchor='work') }}">Work</a>
+          <a href="{{ url_for('writing.blog') }}"{% if request.blueprint == 'writing' %} aria-current="page"{% endif %}>Writing</a>
+          <a href="{{ url_for('pages.contact') }}"{% if request.endpoint == 'pages.contact' %} aria-current="page"{% endif %}>Contact</a>
+        </nav>
+      {% endif %}
+      <button class="theme-btn glass" id="theme" type="button" data-refract=".6" aria-pressed="false" aria-label="Dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
       </button>
     </div>
   </header>
+
   <main id="main">
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>
-        <a class="footer-name" href="{{ url_for('pages.index') }}">Prajwal Ram Gowda<span>.</span></a>
-        <p>Data &amp; Decision Sciences · Dubai, UAE</p>
-      </div>
-      <nav class="footer-links" aria-label="Social links">
-        <a href="https://www.linkedin.com/in/prajwal-ram-gowda/">LinkedIn <span class="arrow-up" aria-hidden="true"></span></a>
-        <a href="https://github.com/prajwalram8">GitHub <span class="arrow-up" aria-hidden="true"></span></a>
-        <a href="{{ url_for('pages.contact') }}">Contact <span class="arrow-up" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </footer>
+
+  <footer><div class="wrap"><span>Prajwal Ram Gowda, {{ profile.location if (profile is defined and profile.location) else 'Dubai' }}</span><a href="#top">Back to top</a></div></footer>
 </body>
 </html>

@@ -8,6 +8,6 @@
       <{{ heading }}><a href="{{ url_for('writing.article', slug=post.slug) }}">{{ post.name or 'Untitled post' }}</a></{{ heading }}>
       {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
     </div>
-    <a class="post-arrow" href="{{ url_for('writing.article', slug=post.slug) }}" aria-label="Read {{ post.name or 'post' }}"><span class="arrow-up" aria-hidden="true"></span></a>
+    <a class="post-read" href="{{ url_for('writing.article', slug=post.slug) }}" aria-label="Read {{ post.name or 'post' }}">Read →</a>
   </article>
 {% endmacro %}

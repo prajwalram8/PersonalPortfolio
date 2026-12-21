@@ -25,7 +25,7 @@ class Field:
 
 PROFILE_FIELDS = (
     Field("tagline", "Professional focus", 70, True),
-    Field("headline", "Homepage headline", 48, True),
+    Field("headline", "Homepage headline", 140, True),
     Field("headline_accent", "Accented second line", 40),
     Field("intro", "Homepage introduction", 420, True, rows=3),
     Field("location", "Location", 100),

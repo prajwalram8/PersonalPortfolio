@@ -31,7 +31,7 @@
   <section class="panel form-stack resume-pdf-panel" id="downloadable-pdf" aria-labelledby="pdf-title">
     <h2 id="pdf-title">Downloadable PDF</h2>
     <p class="field-hint">Upload a PDF up to 4 MB to replace the download on your résumé page. To make a PDF from the web version, open the public résumé and choose Print in your browser.</p>
-    <p><a class="text-link" href="{{ url_for('pages.resume_pdf') }}">Download current PDF <span class="arrow-down" aria-hidden="true"></span></a></p>
+    <p><a class="text-link" href="{{ url_for('pages.resume_pdf') }}">Download current PDF ↓</a></p>
     <form class="form-stack" action="{{ url_for('admin.resume_pdf') }}" method="post" enctype="multipart/form-data">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <div class="field">

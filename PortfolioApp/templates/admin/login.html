@@ -1,10 +1,10 @@
 {% extends "admin/layout.html" %}
 {% block studio_content %}
   <header class="page-heading">
-    <p class="eyebrow"><span class="rule-mark" aria-hidden="true"></span> Studio</p>
+    <p class="eyebrow">Studio</p>
     <h1>Sign in</h1>
   </header>
-  <form class="panel form-stack login-form" method="post">
+  <form class="panel glass form-stack login-form" data-refract="1" method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="field">
       <label for="username">Username</label>
@@ -14,6 +14,6 @@
       <label for="password">Password</label>
       <input id="password" type="password" name="password" autocomplete="current-password" required>
     </div>
-    <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    <button class="btn solid glass" type="submit" data-refract=".6">Sign in →</button>
   </form>
 {% endblock %}
