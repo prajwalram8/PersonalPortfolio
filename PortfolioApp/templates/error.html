@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Prajwal Ram Gowda{% endblock %}
+{% block content %}
+  <section class="wrap page-section">
+    <div class="error-card glass" data-refract="1">
+      <h1>{{ title }}</h1>
+      <p>{{ message }}</p>
+      <a class="btn glass" href="{{ url_for('pages.index') }}" data-refract=".6">← Back to home</a>
+    </div>
+  </section>
+{% endblock %}

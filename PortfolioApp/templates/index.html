@@ -1,29 +1,88 @@
-<!-- home.html -->
 {% extends "base.html" %}
-
-{% block title %}Prajwal Ram Gowda - Home{% endblock %}
+{% from "partials/posts.html" import post_row %}
 
 {% block content %}
-
-  <div id="container">
-    <!-- Masthead -->
-    <header class="masthead">
-      <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
-        <div class="d-flex justify-content-center">
-          <div class="text-center">
-            <h1 class="mx-auto my-0 text-uppercase">Prajwal Ram Gowda</h1>
-            <h2 class="text-white-50 mx-auto mt-2 mb-5">Data and Decision Sciences</h2>
-            <a class="btn btn-primary" href="{{ url_for('about') }}">About</a>
-          </div>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">{{ profile.headline }}{% if profile.headline_accent %} <em>{{ profile.headline_accent }}</em>{% endif %}</h1>
+        <p class="lead">{% if profile.tagline %}<strong>{{ profile.tagline }}</strong> {% endif %}{{ profile.intro }}</p>
+        <div class="actions">
+          <a class="btn solid glass" href="mailto:prajwalram8@gmail.com" data-refract=".6">Email me</a>
+          <a class="btn glass" href="#work" data-refract=".6">See my work</a>
         </div>
       </div>
-    </header>
 
-    <!-- Translucent Canvas -->
-    <canvas id='world'></canvas>
-  </div>
-  <script src="{{ url_for('static', filename='js/cursor-animation.js') }}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
-  
+      <aside class="cv-card glass" id="resume" data-refract="1" aria-labelledby="resume-title">
+        <div class="cv-head">
+          <h2 id="resume-title">Résumé</h2>
+          <a href="https://www.linkedin.com/in/prajwal-ram-gowda/">LinkedIn profile</a>
+        </div>
+        <ol class="roles">
+          {% for entry in profile.work %}
+          <li><span class="role">{{ entry.role }}</span><span class="where">{{ entry.company }}</span></li>
+          {% endfor %}
+        </ol>
+        <p class="cv-foot">{{ profile.resume_headline }}</p>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Three problems where better data gave people a clearer picture of what was happening.</p>
+      </div>
+      <ol class="work">
+        {% for case in work %}
+        <li>
+          <div><span class="measure">{{ case.figure }}</span><span class="measure-label">{{ case.figure_label }}</span></div>
+          <div>
+            <p class="org">{{ case.company }}</p>
+            <h3>{{ case.title }}</h3>
+            <p>{{ case.intro }}</p>
+            <div class="work-foot">
+              <details><summary>How it was built</summary><p>{{ case.story }}{% if case.outcome %} {{ case.outcome }}{% endif %}</p></details>
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="section wrap" id="writing" aria-labelledby="writing-title">
+      <div class="section-head">
+        {% if recent_posts %}
+          <div>
+            <h2 id="writing-title">Writing</h2>
+            <p><a href="{{ url_for('writing.blog') }}">All writing</a></p>
+            {% if config.PREVIEW_MODE %}<p class="preview-note">Development preview · Sample articles</p>{% endif %}
+          </div>
+          <div class="post-list">
+            {% for post in recent_posts %}{{ post_row(post, 'h3') }}{% endfor %}
+          </div>
+        {% else %}
+          <h2 id="writing-title">Writing</h2>
+          <div class="note">
+            <h3>Start with the decision</h3>
+            <p>A practical way to choose what belongs on a dashboard.</p>
+            <details>
+              <summary>Read it</summary>
+              <div class="article">
+                <p>Start with the decision someone needs to make. Find the signal that would change it, and only then decide what belongs on the page.</p>
+                <blockquote>If the number moves, who should act, and what should they do?</blockquote>
+              </div>
+            </details>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <h2 id="contact-title">Get in touch</h2>
+        <div class="contact-card glass" data-refract="1">
+          <p class="contact-line"><a href="mailto:prajwalram8@gmail.com">prajwalram8@gmail.com</a></p>
+          <p class="contact-alt">Or find me on <a href="https://www.linkedin.com/in/prajwal-ram-gowda/">LinkedIn</a>.</p>
+        </div>
+      </div>
+    </section>
 {% endblock %}
